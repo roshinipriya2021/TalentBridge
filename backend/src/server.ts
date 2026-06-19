@@ -12,6 +12,7 @@ import reviewRoutes from "./routes/review.routes";
 import contractRoutes from "./routes/contract.routes";
 import notificationRoutes from "./routes/notification.routes";
 import adminRoutes from "./routes/admin.routes";
+import messageRoutes from "./routes/message.routes";
 
 const app = express();
 
@@ -36,6 +37,7 @@ app.use(
   notificationRoutes
 );
 app.use("/api/admin", adminRoutes);
+app.use("/api/messages", messageRoutes);
 app.get("/", (req, res) => {
   res.send("TalentBridge Backend Running 🚀");
 });

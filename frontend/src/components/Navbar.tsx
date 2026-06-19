@@ -49,6 +49,10 @@ function Navbar() {
         >
           Projects
         </Link>
+        
+        <Link to="/chat">
+  Chat
+</Link>
 
         <Link
           to="/create-project"
