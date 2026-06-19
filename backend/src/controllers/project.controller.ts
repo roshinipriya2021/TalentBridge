@@ -29,22 +29,49 @@ export const createProject = async (
     });
   }
 };
+
 export const getProjects = async (
   req: AuthRequest,
   res: Response
 ) => {
   try {
+   const search = req.query.search as string;
+const status = req.query.status as string;
+
     const projects = await prisma.project.findMany({
-      include: {
-        client: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-          },
-        },
+  where: {
+    ...(search
+      ? {
+          OR: [
+            {
+              title: {
+                contains: search,
+              },
+            },
+            {
+              description: {
+                contains: search,
+              },
+            },
+          ],
+        }
+      : {}),
+    ...(status
+      ? {
+          status,
+        }
+      : {}),
+  },
+  include: {
+    client: {
+      select: {
+        id: true,
+        name: true,
+        email: true,
       },
-    });
+    },
+  },
+});
 
     res.status(200).json(projects);
   } catch (error) {
@@ -55,6 +82,7 @@ export const getProjects = async (
     });
   }
 };
+
 export const getProjectById = async (
   req: AuthRequest,
   res: Response
@@ -90,6 +118,7 @@ export const getProjectById = async (
     });
   }
 };
+
 export const updateProject = async (
   req: AuthRequest,
   res: Response
@@ -129,6 +158,7 @@ export const updateProject = async (
     });
   }
 };
+
 export const deleteProject = async (
   req: AuthRequest,
   res: Response

@@ -69,6 +69,11 @@ export const login = async (req: Request, res: Response) => {
         message: "Invalid credentials",
       });
     }
+    if (user.isBanned) {
+  return res.status(403).json({
+    message: "Your account has been banned",
+  });
+}
 
     const token = jwt.sign(
       {
@@ -123,6 +128,42 @@ export const getMe = async (
       role: user.role,
     });
   } catch (error) {
+    res.status(500).json({
+      message: "Server Error",
+    });
+  }
+};
+export const updateProfile = async (
+  req: AuthRequest,
+  res: Response
+) => {
+  try {
+    const { name, email } = req.body;
+
+    const updatedUser =
+      await prisma.user.update({
+        where: {
+          id: req.user.id,
+        },
+        data: {
+          name,
+          email,
+        },
+      });
+
+    res.json({
+      message:
+        "Profile updated successfully",
+      user: {
+        id: updatedUser.id,
+        name: updatedUser.name,
+        email: updatedUser.email,
+        role: updatedUser.role,
+      },
+    });
+  } catch (error) {
+    console.error(error);
+
     res.status(500).json({
       message: "Server Error",
     });

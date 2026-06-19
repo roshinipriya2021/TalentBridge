@@ -23,54 +23,89 @@ function Projects() {
     <>
       <Navbar />
 
-      <div style={{ padding: "20px" }}>
-        <h1>Projects</h1>
+      <div
+        style={{
+          padding: "40px",
+          backgroundColor: "#f5f3ff",
+          minHeight: "100vh",
+        }}
+      >
+        <h1
+          style={{
+            color: "#6a0dad",
+            marginBottom: "30px",
+          }}
+        >
+          📁 Projects
+        </h1>
 
-        {projects.map((project) => (
-          <div
-            key={project.id}
-            style={{
-              border: "1px solid #ccc",
-              padding: "15px",
-              marginBottom: "15px",
-              borderRadius: "8px",
-              boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
-            }}
-          >
-            <Link
-              to={`/projects/${project.id}`}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns:
+              "repeat(auto-fit, minmax(350px, 1fr))",
+            gap: "20px",
+          }}
+        >
+          {projects.map((project) => (
+            <div
+              key={project.id}
               style={{
-                textDecoration: "none",
-                color: "#6a0dad",
-                cursor: "pointer",
-              }}>
+                background: "white",
+                padding: "25px",
+                borderRadius: "15px",
+                boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+              }}
+            >
               <h2
-  style={{
-    cursor: "pointer",
-    color: "blue",
-  }}
-  onClick={() => window.location.href = `/projects/${project.id}`}
->
-  {project.title}
-</h2>
-            </Link>
+                style={{
+                  color: "#6a0dad",
+                  marginBottom: "10px",
+                }}
+              >
+                {project.title}
+              </h2>
 
-            <p>{project.description}</p>
+              <p
+                style={{
+                  color: "#666",
+                  marginBottom: "15px",
+                }}
+              >
+                {project.description}
+              </p>
 
-            <p>
-              <strong>Budget:</strong> ₹{project.budget}
-            </p>
+              <p>
+                <strong>💰 Budget:</strong> ₹{project.budget}
+              </p>
 
-            <p>
-              <strong>Status:</strong> {project.status}
-            </p>
+              <p>
+                <strong>📊 Status:</strong> {project.status}
+              </p>
 
-            <p>
-              <strong>Client:</strong>{" "}
-              {project.client?.name || "Unknown"}
-            </p>
-          </div>
-        ))}
+              <p>
+                <strong>👤 Client:</strong>{" "}
+                {project.client?.name || "Unknown"}
+              </p>
+
+              <Link to={`/projects/${project.id}`}>
+                <button
+                  style={{
+                    marginTop: "15px",
+                    backgroundColor: "#6a0dad",
+                    color: "white",
+                    border: "none",
+                    padding: "10px 16px",
+                    borderRadius: "8px",
+                    cursor: "pointer",
+                  }}
+                >
+                  Open Project
+                </button>
+              </Link>
+            </div>
+          ))}
+        </div>
       </div>
     </>
   );

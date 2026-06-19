@@ -1,11 +1,13 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Login from "./pages/login.tsx";
+import Login from "./pages/Login.tsx";
 import Register from "./pages/register.tsx";
-import Dashboard from "./pages/dashboard.tsx";
-import Projects from "./pages/projects.tsx";
-import CreateProject from "./pages/createProject.tsx";
+import Dashboard from "./pages/Dashboard.tsx";
+import Projects from "./pages/Projects.tsx";
+import CreateProject from "./pages/CreateProject.tsx";
 import ProjectDetails from "./pages/ProjectDetails.tsx";
+import ProtectedRoute from "./components/ProtectedRoutes.tsx";
+
 function App() {
   return (
     <BrowserRouter>
@@ -14,18 +16,41 @@ function App() {
 
         <Route path="/register" element={<Register />} />
 
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
 
-        <Route path="/projects" element={<Projects />} />
+        <Route
+          path="/projects"
+          element={
+            <ProtectedRoute>
+              <Projects />
+            </ProtectedRoute>
+          }
+        />
 
         <Route
           path="/create-project"
-          element={<CreateProject />}
+          element={
+            <ProtectedRoute>
+              <CreateProject />
+            </ProtectedRoute>
+          }
         />
+
         <Route
-  path="/projects/:id"
-  element={<ProjectDetails />}
-/>
+          path="/projects/:id"
+          element={
+            <ProtectedRoute>
+              <ProjectDetails />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </BrowserRouter>
   );

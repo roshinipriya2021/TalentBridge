@@ -3,6 +3,7 @@ import {
   createBid,
   getProjectBids,
   acceptBid,
+  rejectBid,
 } from "../controllers/bid.controller";
 import { authenticate } from "../middleware/auth.middleware";
 import { authorize } from "../middleware/role.middleware";
@@ -26,6 +27,12 @@ router.put(
   authenticate,
   authorize("CLIENT"),
   acceptBid
+);
+router.put(
+  "/bids/:id/reject",
+  authenticate,
+  authorize("CLIENT"),
+  rejectBid
 );
 
 export default router;

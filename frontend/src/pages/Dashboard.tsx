@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "../api/axios";
 import Navbar from "../components/Navbar";
+
 function Dashboard() {
   const [stats, setStats] = useState({
     totalUsers: 0,
@@ -24,103 +25,117 @@ function Dashboard() {
     }
   };
 
+  const cardStyle = {
+    background: "white",
+    borderRadius: "15px",
+    padding: "25px",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+    textAlign: "center" as const,
+    transition: "0.3s",
+  };
+
   return (
-    <div style={{ padding: "30px" }}>
-        <Navbar />
-
-  <div style={{ padding: "30px" }}>
-  </div>
-      <h1>TalentBridge Dashboard 🚀</h1>
-
+    <>
+      <Navbar />
 
       <div
         style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-          gap: "20px",
-          marginTop: "30px",
+          padding: "40px",
+          backgroundColor: "#f5f3ff",
+          minHeight: "100vh",
         }}
       >
-        <div
+        <h1
           style={{
-            border: "1px solid #ddd",
-            padding: "20px",
-            borderRadius: "10px",
+            color: "#6a0dad",
+            marginBottom: "10px",
           }}
         >
-          <h3>Total Users</h3>
-          <h2>{stats.totalUsers}</h2>
+          TalentBridge Dashboard 🚀
+        </h1>
+
+        <p
+          style={{
+            color: "#666",
+            marginBottom: "30px",
+          }}
+        >
+          Welcome to your freelancing platform overview.
+        </p>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns:
+              "repeat(auto-fit, minmax(220px, 1fr))",
+            gap: "20px",
+          }}
+        >
+          <div style={cardStyle}>
+            <h3>👥 Users</h3>
+            <h1>{stats.totalUsers}</h1>
+          </div>
+
+          <div style={cardStyle}>
+            <h3>📁 Projects</h3>
+            <h1>{stats.totalProjects}</h1>
+          </div>
+
+          <div style={cardStyle}>
+            <h3>💰 Bids</h3>
+            <h1>{stats.totalBids}</h1>
+          </div>
+
+          <div style={cardStyle}>
+            <h3>📄 Contracts</h3>
+            <h1>{stats.totalContracts}</h1>
+          </div>
+
+          <div style={cardStyle}>
+            <h3>🎯 Milestones</h3>
+            <h1>{stats.totalMilestones}</h1>
+          </div>
         </div>
 
         <div
           style={{
-            border: "1px solid #ddd",
-            padding: "20px",
-            borderRadius: "10px",
+            marginTop: "40px",
+            display: "flex",
+            gap: "15px",
           }}
         >
-          <h3>Total Projects</h3>
-          <h2>{stats.totalProjects}</h2>
-        </div>
+          <Link to="/projects">
+            <button
+              style={{
+                backgroundColor: "#6a0dad",
+                color: "white",
+                border: "none",
+                padding: "12px 20px",
+                borderRadius: "8px",
+                cursor: "pointer",
+              }}
+            >
+              View Projects
+            </button>
+          </Link>
 
-        <div
-          style={{
-            border: "1px solid #ddd",
-            padding: "20px",
-            borderRadius: "10px",
-          }}
-        >
-          <h3>Total Bids</h3>
-          <h2>{stats.totalBids}</h2>
-        </div>
-
-        <div
-          style={{
-            border: "1px solid #ddd",
-            padding: "20px",
-            borderRadius: "10px",
-          }}
-        >
-          <h3>Total Contracts</h3>
-          <h2>{stats.totalContracts}</h2>
-        </div>
-
-        <div
-          style={{
-            border: "1px solid #ddd",
-            padding: "20px",
-            borderRadius: "10px",
-          }}
-        >
-          <h3>Total Milestones</h3>
-          <h2>{stats.totalMilestones}</h2>
+          <Link to="/create-project">
+            <button
+              style={{
+                backgroundColor: "#9333ea",
+                color: "white",
+                border: "none",
+                padding: "12px 20px",
+                borderRadius: "8px",
+                cursor: "pointer",
+              }}
+            >
+              Create Project
+            </button>
+          </Link>
         </div>
       </div>
-
-      <div style={{ marginTop: "40px" }}>
-        <Link to="/projects">
-          <button
-            style={{
-              padding: "10px 20px",
-              cursor: "pointer",
-            }}
-          >
-            View Projects
-          </button>
-        </Link>
-        <Link to="/create-project">
-  <button
-    style={{
-      padding: "10px 20px",
-      marginLeft: "10px",
-      cursor: "pointer",
-    }}
-  >
-    Create Project
-  </button>
-</Link>
-      </div>
-    </div>
+    </>
   );
 }
 

@@ -71,20 +71,47 @@ function ProjectDetails() {
     <>
       <Navbar />
 
-      <div style={{ padding: "30px" }}>
-        <h1>{project.title}</h1>
+      <div
+  style={{
+    padding: "40px",
+    backgroundColor: "#f5f3ff",
+    minHeight: "100vh",
+  }}
+>
+        <div
+  style={{
+    background: "white",
+    padding: "25px",
+    borderRadius: "15px",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+    marginBottom: "25px",
+  }}
+>
+  <h1 style={{ color: "#6a0dad" }}>
+    📁 {project.title}
+  </h1>
 
-        <p>{project.description}</p>
+  <p>{project.description}</p>
 
-        <h3>Budget: ₹{project.budget}</h3>
+  <p>
+    <strong>💰 Budget:</strong> ₹{project.budget}
+  </p>
 
-        <h3>Status: {project.status}</h3>
+  <p>
+    <strong>📊 Status:</strong> {project.status}
+  </p>
 
-        <h3>Client: {project.client?.name}</h3>
+  <p>
+    <strong>👤 Client:</strong>{" "}
+    {project.client?.name}
+  </p>
+</div>
 
         <hr style={{ margin: "30px 0" }} />
 
-        <h2>📌 Project Milestones</h2>
+        <h2 style={{ color: "#6a0dad" }}>
+  📌 Project Milestones
+</h2>
 
         {milestones.length === 0 ? (
           <p>No milestones found.</p>
@@ -109,7 +136,9 @@ function ProjectDetails() {
         )}
         <hr style={{ margin: "30px 0" }} />
 
-<h2>💰 Project Bids</h2>
+<h2 style={{ color: "#6a0dad" }}>
+  💰 Project Bids
+</h2>
 
 {bids.length === 0 ? (
   <p>No bids yet.</p>

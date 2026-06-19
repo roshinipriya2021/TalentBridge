@@ -3,6 +3,7 @@ import {
   register,
   login,
   getMe,
+  updateProfile,
 } from "../controllers/auth.controller";
 
 import {
@@ -18,6 +19,11 @@ router.get(
   "/me",
   authenticate,
   getMe
+);
+router.put(
+  "/profile",
+  authenticate,
+  updateProfile
 );
 
 export default router;

@@ -11,20 +11,66 @@ function Navbar() {
   return (
     <nav
       style={{
+        backgroundColor: "#6a0dad",
+        color: "white",
         padding: "15px 30px",
-        borderBottom: "1px solid #ddd",
         display: "flex",
         justifyContent: "space-between",
+        alignItems: "center",
       }}
     >
-      <h2>TalentBridge</h2>
+      <h2 style={{ margin: 0 }}>
+        TalentBridge 🚀
+      </h2>
 
-      <div style={{ display: "flex", gap: "15px" }}>
-        <Link to="/dashboard">Dashboard</Link>
-        <Link to="/projects">Projects</Link>
-        <Link to="/create-project">Create Project</Link>
+      <div
+        style={{
+          display: "flex",
+          gap: "20px",
+          alignItems: "center",
+        }}
+      >
+        <Link
+          to="/dashboard"
+          style={{
+            color: "white",
+            textDecoration: "none",
+          }}
+        >
+          Dashboard
+        </Link>
 
-        <button onClick={handleLogout}>
+        <Link
+          to="/projects"
+          style={{
+            color: "white",
+            textDecoration: "none",
+          }}
+        >
+          Projects
+        </Link>
+
+        <Link
+          to="/create-project"
+          style={{
+            color: "white",
+            textDecoration: "none",
+          }}
+        >
+          New Project
+        </Link>
+
+        <button
+          onClick={handleLogout}
+          style={{
+            backgroundColor: "white",
+            color: "#6a0dad",
+            border: "none",
+            padding: "8px 15px",
+            borderRadius: "5px",
+            cursor: "pointer",
+          }}
+        >
           Logout
         </button>
       </div>

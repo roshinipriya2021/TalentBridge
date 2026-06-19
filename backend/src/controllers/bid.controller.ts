@@ -102,12 +102,59 @@ export const acceptBid = async (
     freelancerId: bid.freelancerId,
   },
 });
+await prisma.notification.create({
+  data: {
+    userId: bid.freelancerId,
+    title: "Bid Accepted",
+    message: "Your bid has been accepted.",
+  },
+});
     
     res.json({
       message: "Bid accepted successfully",
       bid: updatedBid,
     });
     
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      message: "Server Error",
+    });
+  }
+};
+export const rejectBid = async (
+  req: AuthRequest,
+  res: Response
+) => {
+  try {
+    const bidId = Number(req.params.id);
+
+    const bid = await prisma.bid.findUnique({
+      where: {
+        id: bidId,
+      },
+    });
+
+    if (!bid) {
+      return res.status(404).json({
+        message: "Bid not found",
+      });
+    }
+
+    const updatedBid = await prisma.bid.update({
+      where: {
+        id: bidId,
+      },
+      data: {
+        status: "REJECTED",
+      },
+    });
+
+    res.json({
+      message: "Bid rejected successfully",
+      bid: updatedBid,
+    });
   } catch (error) {
     console.error(error);
 
