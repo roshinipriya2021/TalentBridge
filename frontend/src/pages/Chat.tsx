@@ -68,48 +68,119 @@ function Chat() {
     }
   };
 
-  return (
-    <>
-      <Navbar />
+  return (<>
+  <Navbar />
 
-      <div style={{ padding: "30px" }}>
-        <h1>💬 Chat</h1>
+  <div
+    style={{
+      maxWidth: "900px",
+      margin: "40px auto",
+      background: "#fff",
+      padding: "30px",
+      borderRadius: "15px",
+      boxShadow: "0 5px 20px rgba(0,0,0,0.1)",
+    }}
+  >
+    <h1
+      style={{
+        color: "#6a0dad",
+        marginBottom: "20px",
+      }}
+    >
+      💬 Chat
+    </h1>
 
+    <div
+      style={{
+        height: "450px",
+        overflowY: "auto",
+        border: "1px solid #ddd",
+        borderRadius: "10px",
+        padding: "15px",
+        background: "#f9f9f9",
+        marginBottom: "20px",
+      }}
+    >
+      {messages.map((msg) => (
         <div
+          key={msg.id}
           style={{
-            border: "1px solid #ddd",
-            padding: "20px",
-            height: "400px",
-            overflowY: "scroll",
-            marginBottom: "20px",
+            display: "flex",
+            justifyContent:
+              msg.senderId ===
+              JSON.parse(
+                localStorage.getItem("user") || "{}"
+              ).id
+                ? "flex-end"
+                : "flex-start",
+            marginBottom: "12px",
           }}
         >
-          {messages.map((msg) => (
-            <div key={msg.id}>
-              <p>{msg.content}</p>
-            </div>
-          ))}
+          <div
+            style={{
+              background:
+                msg.senderId ===
+                JSON.parse(
+                  localStorage.getItem("user") || "{}"
+                ).id
+                  ? "#6a0dad"
+                  : "#e5e5ea",
+              color:
+                msg.senderId ===
+                JSON.parse(
+                  localStorage.getItem("user") || "{}"
+                ).id
+                  ? "white"
+                  : "black",
+              padding: "10px 15px",
+              borderRadius: "15px",
+              maxWidth: "70%",
+            }}
+          >
+            {msg.content}
+          </div>
         </div>
+      ))}
+    </div>
 
-        <input
-          type="text"
-          value={content}
-          onChange={(e) =>
-            setContent(e.target.value)
-          }
-          placeholder="Type message..."
-        />
+    <div
+      style={{
+        display: "flex",
+        gap: "10px",
+      }}
+    >
+      <input
+        type="text"
+        value={content}
+        onChange={(e) =>
+          setContent(e.target.value)
+        }
+        placeholder="Type a message..."
+        style={{
+          flex: 1,
+          padding: "12px",
+          borderRadius: "10px",
+          border: "1px solid #ddd",
+        }}
+      />
 
-        <button
-          onClick={sendMessage}
-          style={{
-            marginLeft: "10px",
-          }}
-        >
-          Send
-        </button>
-      </div>
-    </>
+      <button
+        onClick={sendMessage}
+        style={{
+          background: "#6a0dad",
+          color: "white",
+          border: "none",
+          padding: "12px 25px",
+          borderRadius: "10px",
+          cursor: "pointer",
+          fontWeight: "bold",
+        }}
+      >
+        Send 🚀
+      </button>
+    </div>
+  </div>
+</>
   );
 }
 

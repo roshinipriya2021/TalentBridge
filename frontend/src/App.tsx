@@ -8,6 +8,7 @@ import CreateProject from "./pages/CreateProject.tsx";
 import ProjectDetails from "./pages/ProjectDetails.tsx";
 import ProtectedRoute from "./components/ProtectedRoutes.tsx";
 import Chat from "./pages/Chat.tsx";
+import Profile from "./pages/Profile.tsx";
 function App() {
   return (
     <BrowserRouter>
@@ -54,6 +55,10 @@ function App() {
         <Route
   path="/chat"
   element={<Chat />}
+/>
+<Route
+  path="/profile"
+  element={<Profile />}
 />
       </Routes>
     </BrowserRouter>
