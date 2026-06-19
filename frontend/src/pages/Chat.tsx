@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "../api/axios";
 import Navbar from "../components/Navbar";
+import socket from "../socket";
 
 function Chat() {
   const [messages, setMessages] = useState<any[]>([]);
@@ -9,8 +10,16 @@ function Chat() {
   const otherUserId = 2;
 
   useEffect(() => {
-    fetchMessages();
-  }, []);
+  fetchMessages();
+
+  socket.on("receiveMessage", (message) => {
+    setMessages((prev) => [...prev, message]);
+  });
+
+  return () => {
+    socket.off("receiveMessage");
+  };
+}, []);
 
   const fetchMessages = async () => {
     try {
@@ -47,7 +56,10 @@ function Chat() {
           },
         }
       );
-
+      socket.emit("sendMessage", {
+  receiverId: otherUserId,
+  content,
+});
       setContent("");
 
       fetchMessages();
