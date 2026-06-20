@@ -144,26 +144,109 @@ function ProjectDetails() {
   <p>No bids yet.</p>
 ) : (
   bids.map((bid) => (
-    <div
-      key={bid.id}
+  <div
+    key={bid.id}
+    style={{
+      background: "white",
+      padding: "20px",
+      borderRadius: "15px",
+      marginTop: "15px",
+      boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
+    }}
+  >
+    <h3
       style={{
-        border: "1px solid #ddd",
-        padding: "15px",
-        marginTop: "15px",
-        borderRadius: "10px",
+        color: "#6a0dad",
       }}
     >
-      <h3>{bid.freelancer?.name}</h3>
+      👤 {bid.freelancer?.name}
+    </h3>
 
-      <p>Bid Amount: ₹{bid.amount}</p>
+    <p>
+      💰 <strong>Bid:</strong> ₹{bid.amount}
+    </p>
 
-      <p>Estimated Time: {bid.estimatedTime}</p>
+    <p>
+      ⏳ <strong>Time:</strong>{" "}
+      {bid.estimatedTime}
+    </p>
 
-      <p>{bid.coverLetter}</p>
+    <p>
+      📝 {bid.coverLetter}
+    </p>
 
-      <strong>Status: {bid.status}</strong>
+    <p>
+      Status:
+      <span
+        style={{
+          marginLeft: "10px",
+          color:
+            bid.status === "ACCEPTED"
+              ? "green"
+              : bid.status === "REJECTED"
+              ? "red"
+              : "#f59e0b",
+          fontWeight: "bold",
+        }}
+      >
+        {bid.status}
+      </span>
+    </p>
+
+    <div
+      style={{
+        display: "flex",
+        gap: "10px",
+        marginTop: "15px",
+      }}
+    >
+      <button
+        onClick={() =>
+          window.location.href =
+            `/profile/${bid.freelancerId}`
+        }
+        style={{
+          background: "#2563eb",
+          color: "white",
+          border: "none",
+          padding: "10px 16px",
+          borderRadius: "8px",
+          cursor: "pointer",
+        }}
+      >
+        View Profile
+      </button>
+
+      <button
+        onClick={() => acceptBid(bid.id)}
+        style={{
+          background: "#16a34a",
+          color: "white",
+          border: "none",
+          padding: "10px 16px",
+          borderRadius: "8px",
+          cursor: "pointer",
+        }}
+      >
+        Accept
+      </button>
+
+      <button
+        onClick={() => rejectBid(bid.id)}
+        style={{
+          background: "#dc2626",
+          color: "white",
+          border: "none",
+          padding: "10px 16px",
+          borderRadius: "8px",
+          cursor: "pointer",
+        }}
+      >
+        Reject
+      </button>
     </div>
-  ))
+  </div>
+))
 )}
       </div>
     </>
