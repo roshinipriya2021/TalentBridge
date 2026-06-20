@@ -32,6 +32,7 @@ avatar     String?
   bids      Bid[]
   contracts Contract[]
   notifications Notification[]
+  payments Payment[]
 
   sentMessages     Message[] @relation("SentMessages")
 receivedMessages Message[] @relation("ReceivedMessages")
@@ -43,16 +44,21 @@ model Project {
   id          Int      @id @default(autoincrement())
   title       String
   description String
+
+  category    String?
+  skills      String?
+
   budget      Float
   deadline    DateTime
   status      String   @default("OPEN")
 
   clientId    Int
-  client      User     @relation(fields: [clientId], references: [id])
+  client      User @relation(fields: [clientId], references: [id])
 
-  bids Bid[]
-  contract Contract[]
-  milestones Milestone[]
+  bids        Bid[]
+  contract    Contract[]
+  milestones  Milestone[]
+
   createdAt   DateTime @default(now())
 }
 model Bid {
@@ -139,6 +145,18 @@ model Message {
 
   sender   User @relation("SentMessages", fields: [senderId], references: [id])
   receiver User @relation("ReceivedMessages", fields: [receiverId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+model Payment {
+  id        Int      @id @default(autoincrement())
+
+  amount    Float
+  status    String
+
+  clientId  Int
+
+  client    User @relation(fields: [clientId], references: [id])
 
   createdAt DateTime @default(now())
 }

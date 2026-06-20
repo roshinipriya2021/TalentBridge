@@ -3,6 +3,7 @@ import express from "express";
 import {
   getProfile,
   updateProfile,
+  getUserProfile,
 } from "../controllers/profile.controller";
 
 import { authenticate } from "../middleware/auth.middleware";
@@ -20,5 +21,8 @@ router.put(
   authenticate,
   updateProfile
 );
-
+router.get(
+  "/user/:id",
+  getUserProfile
+);
 export default router;

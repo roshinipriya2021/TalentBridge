@@ -16,7 +16,7 @@ import messageRoutes from "./routes/message.routes";
 import http from "http";
 import { Server } from "socket.io";
 import profileRoutes from "./routes/profile.routes";
-
+import paymentRoutes from "./routes/payment.routes";
 
 const app = express();
 
@@ -43,6 +43,10 @@ app.use(
 app.use("/api/admin", adminRoutes);
 app.use("/api/messages", messageRoutes);
 app.use("/api/profile", profileRoutes);
+app.use(
+  "/api/payments",
+  paymentRoutes
+);
 app.get("/", (req, res) => {
   res.send("TalentBridge Backend Running 🚀");
 });

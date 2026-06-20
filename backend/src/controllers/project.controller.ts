@@ -7,16 +7,24 @@ export const createProject = async (
   res: Response
 ) => {
   try {
-    const { title, description, budget, deadline } =
-      req.body;
+    const {
+  title,
+  description,
+  category,
+  skills,
+  budget,
+  deadline,
+} = req.body;
 
     const project = await prisma.project.create({
       data: {
         title,
-        description,
-        budget,
-        deadline: new Date(deadline),
-        clientId: req.user.id,
+  description,
+  category,
+  skills,
+  budget,
+  deadline: new Date(deadline),
+  clientId: req.user.id,
       },
     });
 
