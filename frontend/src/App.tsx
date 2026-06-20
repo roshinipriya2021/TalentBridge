@@ -10,11 +10,15 @@ import ProtectedRoute from "./components/ProtectedRoutes.tsx";
 import Chat from "./pages/Chat.tsx";
 import Profile from "./pages/Profile.tsx";
 import PublicProfile from "./pages/PublicProfile";
+import Home from "./pages/Home.tsx";
+import Payments from "./pages/Payments.tsx";
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Login />} />
+        <Route path="/" element={<Home />} />
+
+<Route path="/login" element={<Login />} />
 
         <Route path="/register" element={<Register />} />
 
@@ -68,6 +72,14 @@ function App() {
 <Route
   path="/profile"
   element={<Profile />}
+/>
+<Route
+  path="/payments"
+  element={
+    <ProtectedRoute>
+      <Payments />
+    </ProtectedRoute>
+  }
 />
       </Routes>
     </BrowserRouter>

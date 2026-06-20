@@ -81,14 +81,50 @@ function Chat() {
       boxShadow: "0 5px 20px rgba(0,0,0,0.1)",
     }}
   >
-    <h1
+    <div
+  style={{
+    display: "flex",
+    alignItems: "center",
+    gap: "15px",
+    marginBottom: "20px",
+  }}
+>
+  <div
+    style={{
+      width: "55px",
+      height: "55px",
+      borderRadius: "50%",
+      background: "#6a0dad",
+      color: "white",
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      fontSize: "22px",
+    }}
+  >
+    👤
+  </div>
+
+  <div>
+    <h2
       style={{
+        margin: 0,
         color: "#6a0dad",
-        marginBottom: "20px",
       }}
     >
-      💬 Chat
-    </h1>
+      Freelancer Chat
+    </h2>
+
+    <p
+      style={{
+        margin: 0,
+        color: "#666",
+      }}
+    >
+      Real-Time Messaging
+    </p>
+  </div>
+</div>
 
     <div
       style={{

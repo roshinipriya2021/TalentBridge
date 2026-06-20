@@ -57,6 +57,10 @@ function Navbar() {
     >
       Chat
     </Link>
+    <Link to="/payments"
+          style={{ color: "white", textDecoration: "none" }}
+          
+        >Payments</Link>    
 
     <Link
       to="/profile"

@@ -9,7 +9,8 @@ function CreateProject() {
   const [description, setDescription] = useState("");
   const [budget, setBudget] = useState("");
   const [deadline, setDeadline] = useState("");
-
+  const [category, setCategory] = useState("");
+const [skills, setSkills] = useState("");
   const handleSubmit = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -17,11 +18,13 @@ function CreateProject() {
       await axios.post(
         "/projects",
         {
-          title,
-          description,
-          budget: Number(budget),
-          deadline,
-        },
+  title,
+  description,
+  category,
+  skills,
+  budget: Number(budget),
+  deadline,
+},
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -64,7 +67,23 @@ function CreateProject() {
         value={description}
         onChange={(e) => setDescription(e.target.value)}
       />
+      <input
+  type="text"
+  placeholder="Category (Web Development)"
+  value={category}
+  onChange={(e) =>
+    setCategory(e.target.value)
+  }
+/>
 
+<input
+  type="text"
+  placeholder="Skills (React, Node.js)"
+  value={skills}
+  onChange={(e) =>
+    setSkills(e.target.value)
+  }
+/>
       <input
         type="number"
         placeholder="Budget"
